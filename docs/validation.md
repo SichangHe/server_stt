@@ -59,7 +59,7 @@ The file CLI now recognizes independent 120-second windows, within the model's 1
 
 🤖 The same review piped ES2004a seconds 300–420 as PCM into `server-stt-live` with defaults: 208/272 speaker-attributed errors (76.5%), against 67/272 (24.6%) for the file CLI on the same 120 seconds. Ignoring speaker labels, live had 92/272 errors. Each 20-second chunk restarted labels at `SPEAKER_01`, restored the model again (six restores), and wrote NeMo logs to stdout among the JSON lines. Input came from a file without real-time pacing, so latency is unmeasured; the run took 137 seconds for 120 seconds of audio including startup.
 
-🤖 After the live rewrite (one persistent speaker stream, sliding recognition window; [live design](live.md)), the same reviewer script `remeasure.py`, which feeds PCM at real time, gave these developer-run results on 13 Oct 2026 with 16 threads, three streams and one file-tool run in parallel on the shared server. No stdout line was non-JSON and no line was an error. The independent reviewer has not yet confirmed them.
+🤖 After the live rewrite (one persistent speaker stream, sliding recognition window; [live design](live.md)), the same reviewer script `remeasure.py`, which feeds PCM at real time, gave these developer-run results on 13 Oct 2026 with 16 threads, three streams and one file-tool run in parallel on the shared server. No stdout line was non-JSON and no line was an error. The independent reviewer's own run of the first two crops is in [review status](review-status.md).
 
 - ES2004a 300–420 s: 51/272 speaker-attributed errors (18.8%); word delay median 8.2 s, max 20.4 s
 - EN2002a 300–390 s: 65/366 (17.8%); delay median 12.5 s, max 28.4 s
@@ -138,4 +138,4 @@ A focused comparison disabled faster-whisper voice activity filtering while hold
 
 A second, clean MP3 check used [OpenAI Whisper's JFK fixture](https://github.com/openai/whisper/blob/main/tests/jfk.flac), source SHA-256 `63a4b1e4c1dc655ac70961ffbf518acd249df237e5a0152faae9a4a836949715`. The final default pipeline returned one speaker and recognized the [upstream test](https://github.com/openai/whisper/blob/main/tests/test_transcribe.py)'s expected phrases “my fellow americans”, “your country”, and “do for you”. This short single-voice case supports basic recognition functionality, not meeting accuracy.
 
-GPU recognition, very long recordings, and non-English use of the English embedding remain unvalidated.
+Still unvalidated: Whisper on CUDA, recordings longer than the 2143-second EN2002a meeting, and the English Sherpa embedding on non-English speech.
