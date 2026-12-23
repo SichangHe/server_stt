@@ -4,8 +4,8 @@
 flow
 - validate input paths and new output directory
 - decode mono 16 kHz once with PyAV
-- infer overlapping turns with DiariZen in its own environment
-  - `--diarization nemotron` uses native Nemotron turns instead
+- infer overlapping turns with native Nemotron
+  - `--diarization diarizen` uses DiariZen in its own environment instead
 - recognize each speaker with multitalker Parakeet conditioned on estimated activity
   - preserve target labels and native recognition-frame word times
   - independent 90-second chunks bound recognition memory
@@ -18,7 +18,7 @@ resources
 - full decoded recording stays in memory
   - roughly 230 MB float32 audio per hour
 - CPU threads default to eight
-- recognition device is explicit
+- `--device auto` (default) uses a visible GPU for multitalker and Qwen, CPU for Whisper
 - segmentation and embeddings run on CPU
 
 model setup

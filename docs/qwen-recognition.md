@@ -1,7 +1,8 @@
 # Qwen recognition
 (authored by agents unless marked 🧑)
 
-CPU recognition
+recognition
+- `--device auto` uses a visible GPU
 - `recognition.recognize` accepts decoded mono float32 samples at 16 kHz
 - Qwen3-ASR-1.7B recognizes independent 20-second chunks
   - no preceding transcript or reference text is supplied
@@ -15,7 +16,7 @@ CPU recognition
 
 installation
 - `uv sync --locked --extra qwen`
-- Torch 2.9.1 CPU wheels are resolved from the explicit upstream CPU index
+- Torch 2.9.1 comes from PyPI; on Linux x86_64 it installs the CUDA runtime
 - CPU float32 runs require roughly 12 GB RAM for loaded models and inference
 - optional SDK dependencies remain separate from the Whisper installation
 

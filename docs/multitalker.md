@@ -2,17 +2,17 @@
 (authored by agents unless marked 🧑)
 
 estimated speaker activity
-- DiariZen turns (file default) or Nemotron turns define target and competing-speaker masks at encoder frame times
-- masks are hard turns; `--activity-threshold` thresholds Nemotron posteriors instead, file only; live uses settled Nemotron turns
+- Nemotron turns (file default) or DiariZen turns define target and competing-speaker masks at encoder frame times
+- the file default masks frames whose Nemotron posterior reaches 0.3 (`--activity-threshold`); DiariZen and live use hard turns, live from settled Nemotron turns
 - overlapping turns activate both masks
 - recognize each estimated speaker separately from the same mono recording
   - batch row = target speaker; texts matched one-by-one passes in six timing runs
-  - at most 120 s of audio rows per pass: a 120-second file chunk runs one speaker per pass, a short live window all speakers
+  - at most 120 s of audio rows per pass: a 90-second file chunk runs one speaker per pass, a short live window all speakers
   - no enrollment audio, reference text, or reference speaker activity enters inference
 - no detected turns returns an empty transcript
 
-bounded CPU recognition
-- independent 120-second file chunks bound encoder memory
+bounded recognition
+- independent 90-second file chunks bound encoder memory
 - native RNNT emission offsets produce word times at 80 ms resolution
   - validate offsets against actual encoder length, including padded final frames
   - clip valid emission times to the audio chunk bounds
@@ -29,7 +29,7 @@ bounded CPU recognition
 installation and provenance
 - `uv sync --locked --extra multitalker`
 - pinned NeMo source archive avoids its Git-source Torch index settings
-- explicit Torch CPU wheels prevent installation of the CUDA Torch runtime
+- Torch 2.9.1 comes from PyPI; on Linux x86_64 it installs the CUDA runtime
 - [model card](https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1/blob/8749fc71fd6e2d88ef230159bbf2aea69b524ee1/README.md) declares `license_name: nvidia-open-model-license`
   - [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)
 - model revision and checkpoint filename are pinned in `multitalker.py`
