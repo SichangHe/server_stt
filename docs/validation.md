@@ -1,6 +1,18 @@
 # Validation
 (authored by agents unless marked 🧑)
 
+Live speaker labels, 23 Dec 2026. The "about 75% of speaker labels wrong" figure is out of date. It is 208/272 (76.5%) speaker-attributed errors of `server-stt-live` at `0249312` on ES2004a 300–420 s, which also counts missed and misheard words. Cause: each 20-second chunk restarted its labels. `73ba6e1` (13 Oct) fixed it with one speaker stream for the whole recording.
+
+Rerun on Exxact with `remeasure.py` ([commands](review/stt_review_measurement_commands.md)), real-time input. "Wrong speaker" is the share of correctly recognized words given to another speaker (`scripts/score-speakers.py`):
+
+- old `0249312`, ES2004a 300–420 s: 208/272 errors; wrong speaker 40.2% (74/184)
+- current `0c3b963`, 4 threads per stream, CPU
+  - ES2004a 300–420 s: 51/272 (18.8%); median word delay 5.5 s
+  - ES2004a 0–600 s: 201/1107 (18.2%); wrong speaker 1.1% (10/899); delay median 5.1 s, max 11.8 s
+  - IS1009a, whole: 568/1986 (28.6%); wrong speaker 3.2% (47/1448); delay median 5.5 s, max 13.7 s
+
+`remeasure.py` ignores the old version's `offset_s`, so replaying `0249312` with it unchanged gives 247/272; add `offset_s` to the word times to get 208/272. Whether these meetings were in the models' training data is unknown.
+
 Current default (DiariZen turns, 90-second hard-turn masks), measured on 17 Oct 2026 from a fresh clone after `uv sync --locked --extra multitalker` and `sh scripts/setup-diarizen.sh`, with the normal `server-stt` command and `scripts/score-ami.py`. Speaker-attributed errors, previous Nemotron default in parentheses:
 
 - IS1009a, whole: 340/1986 (543)
