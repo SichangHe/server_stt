@@ -11,9 +11,15 @@ Rerun on Exxact with `remeasure.py` ([commands](review/stt_review_measurement_co
   - ES2004a 0–600 s: 201/1107 (18.2%); wrong speaker 1.1% (10/899); delay median 5.1 s, max 11.8 s
   - IS1009a, whole: 568/1986 (28.6%); wrong speaker 3.2% (47/1448); delay median 5.5 s, max 13.7 s
 
+File tool, same day, `0c3b963` with defaults and `--threads 3`, GPU, whole meetings, all three at once in under 4 minutes. The errors equal those of 10 Nov:
+
+- ES2004a: 314/2614 (12.0%); wrong speaker 0.5% (12/2289)
+- IS1009a: 432/1986 (21.8%); wrong speaker 3.8% (64/1667)
+- EN2002a: 1639/7516 (21.8%); wrong speaker 1.7% (104/6025)
+
 `remeasure.py` ignores the old version's `offset_s`, so replaying `0249312` with it unchanged gives 247/272; add `offset_s` to the word times to get 208/272. Whether these meetings were in the models' training data is unknown.
 
-Current default (DiariZen turns, 90-second hard-turn masks), measured on 17 Oct 2026 from a fresh clone after `uv sync --locked --extra multitalker` and `sh scripts/setup-diarizen.sh`, with the normal `server-stt` command and `scripts/score-ami.py`. Speaker-attributed errors, previous Nemotron default in parentheses:
+Default until 10 Nov (DiariZen turns, 90-second hard-turn masks), measured on 17 Oct 2026 from a fresh clone after `uv sync --locked --extra multitalker` and `sh scripts/setup-diarizen.sh`, with the normal `server-stt` command and `scripts/score-ami.py`. Speaker-attributed errors, previous Nemotron default in parentheses:
 
 - IS1009a, whole: 340/1986 (543)
 - TS3003a, whole: 398/2518 (377)
