@@ -31,6 +31,14 @@ ffmpeg -v error -i meeting.mp3 -ac 1 -ar 16000 -f s16le - | uv run --extra multi
 
 See [live design](docs/live.md) and its measured accuracy and delay in [validation](docs/validation.md).
 
+## Tests
+
+```sh
+uv run python -m unittest discover -s tests
+```
+
+No model, GPU, or extra is needed.
+
 ## License
 
 [UPL-1.0](LICENSE). Model licenses are separate: see [models](docs/models.md).
