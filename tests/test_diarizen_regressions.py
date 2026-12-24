@@ -62,7 +62,14 @@ Downloading weights: 100% complete
                 patch.object(
                     sys,
                     "argv",
-                    ["server-stt", str(audio_path), "--output", str(destination)],
+                    [
+                        "server-stt",
+                        str(audio_path),
+                        "--output",
+                        str(destination),
+                        "--diarization",
+                        "diarizen",
+                    ],
                 ),
                 patch("subprocess.check_output", side_effect=diarizen_output),
                 patch.object(multitalker, "load", return_value=object()),
