@@ -32,3 +32,8 @@ dev = ["ruff", "basedpyright", "meeteval==0.4.3"]
 
 [tool.basedpyright]
 typeCheckingMode = "standard"
+
+[tool.fmtm]
+include = ["docs"]
+# Records of past measurements stay as they were written.
+exclude = ["docs/review/**"]

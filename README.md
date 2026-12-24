@@ -39,6 +39,10 @@ uv run python -m unittest discover -s tests
 
 No model, GPU, or extra is needed.
 
+## Documents
+
+`git config core.hooksPath .githooks` once per clone; then [fmtm](https://github.com/SichangHe/fmtm) formats `docs/` before each commit, except `docs/review/`.
+
 ## License
 
 [UPL-1.0](LICENSE). Model licenses are separate: see [models](docs/models.md).
