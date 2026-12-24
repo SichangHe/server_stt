@@ -1,6 +1,6 @@
-"""Download an AMI meeting (headset mix) and its manual word reference; write MP3 + reference.tsv.
+"""Download an AMI meeting (headset mix) and its manual word reference; write MEETING_ID.mp3 + MEETING_ID.ref.tsv.
 
-Usage: ami-fixture.py DIR MEETING_ID [--start-s S --duration-s D]. Credit: AMI Consortium, CC BY 4.0.
+Usage: ami-meeting.py DIR MEETING_ID [--start-s S --duration-s D]. Credit: AMI Consortium, CC BY 4.0.
 """
 import argparse, csv, subprocess, urllib.request, xml.etree.ElementTree as ET, zipfile
 from pathlib import Path
