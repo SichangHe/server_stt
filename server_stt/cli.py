@@ -8,6 +8,8 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from server_stt.diarization_models import add_diarization_options
+
 
 class Turn(BaseModel):
     start_s: float
@@ -92,17 +94,7 @@ def main() -> int:
     parser.add_argument(
         "--diarization", choices=["sherpa", "nemotron", "diarizen"], default="nemotron"
     )
-    parser.add_argument(
-        "--diarization-model",
-        type=Path,
-        default=None,
-        help="Nemotron GGUF (default: pinned download via the Hugging Face cache)",
-    )
-    parser.add_argument(
-        "--diarization-runtime",
-        type=Path,
-        default=Path("models/nemo-speech-0.2.0-linux-x86_64-cpu"),
-    )
+    add_diarization_options(parser)
     parser.add_argument("--model", default="large-v3", help="Whisper model")
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto",
                         help="auto: cuda if visible; applies to DiariZen, multitalker and Whisper")

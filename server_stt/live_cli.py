@@ -12,10 +12,11 @@ import sys
 import threading
 from collections.abc import Iterator
 from dataclasses import asdict
-from pathlib import Path
 
 import numpy as np
 from numpy.typing import NDArray
+
+from server_stt.diarization_models import add_diarization_options
 
 # Measured trade-offs are in docs/live.md.
 DIARIZATION_CHUNK_FRAMES = 39
@@ -57,17 +58,7 @@ def _batches(
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument(
-        "--diarization-model",
-        type=Path,
-        default=None,
-        help="Nemotron GGUF (default: pinned download via the Hugging Face cache)",
-    )
-    p.add_argument(
-        "--diarization-runtime",
-        type=Path,
-        default=Path("models/nemo-speech-0.2.0-linux-x86_64-cpu"),
-    )
+    add_diarization_options(p)
     p.add_argument("--threads", type=int, default=16)
     a = p.parse_args()
     # Libraries print to file descriptor 1; keep it for JSON lines only.

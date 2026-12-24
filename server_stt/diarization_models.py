@@ -52,6 +52,19 @@ def model_path() -> Path | str:
     return path if actual == MODEL_SHA256 else f"Checksum mismatch: remove {path} and retry"
 
 
+def add_diarization_options(parser: argparse.ArgumentParser) -> None:
+    """Options locating the Nemotron model and runtime, shared by both transcribers."""
+    parser.add_argument(
+        "--diarization-model",
+        type=Path,
+        default=None,
+        help="Nemotron GGUF (default: pinned download via the Hugging Face cache)",
+    )
+    parser.add_argument(
+        "--diarization-runtime", type=Path, default=Path("models") / RUNTIME_NAME
+    )
+
+
 def setup(destination: Path) -> str | None:
     """Install the optional CPU runtime without changing system packages; the model goes to the Hugging Face cache."""
     if platform.system() != "Linux" or platform.machine() != "x86_64":
